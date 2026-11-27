@@ -1,6 +1,7 @@
 import pandas as pd
 from pathlib import Path
 
+# Membersihkan dan menggabungkan dataset
 # Lokasi folder proyek
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATASET_DIR = BASE_DIR / "dataset"

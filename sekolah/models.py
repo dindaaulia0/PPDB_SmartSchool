@@ -1,6 +1,6 @@
 from django.db import models
 
-
+# Mengatur struktur tabel database.
 class DataSekolah(models.Model):
     JENIS_SEKOLAH = [
         ("SMA", "SMA"),

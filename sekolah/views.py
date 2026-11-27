@@ -16,7 +16,7 @@ from django.views.decorators.http import require_POST
 
 from .models import DataSekolah, RiwayatPrediksi
 
-
+# Mengatur proses dan logika setiap halaman.
 # ==========================================
 # MEMUAT MODEL MACHINE LEARNING
 # ==========================================

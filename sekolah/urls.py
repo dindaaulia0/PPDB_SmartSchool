@@ -1,6 +1,6 @@
 from django.urls import path
 from . import views
-
+ # Mengatur alamat URL setiap halaman
 urlpatterns = [
     path("", views.dashboard, name="dashboard"),
     path("sekolah/", views.data_sekolah, name="data_sekolah"),

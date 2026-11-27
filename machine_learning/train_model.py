@@ -20,6 +20,7 @@ from sklearn.metrics import (
     ConfusionMatrixDisplay
 )
 
+# Melatih, menguji, dan mengevaluasi modelx
 # Lokasi folder proyek
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATASET_DIR = BASE_DIR / "dataset"
