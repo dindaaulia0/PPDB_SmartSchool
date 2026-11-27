@@ -1,0 +1,533 @@
+{% extends 'sekolah/base.html' %}
+
+{% block title %}Dashboard | PPDB SmartSchool{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+    .ai-explanation {
+        white-space: normal !important;
+        padding: 18px 20px !important;
+    }
+
+    .ai-explanation h4 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 12px !important;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #cfe0ff;
+        color: #15398c;
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    .ai-content {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .ai-section-title {
+        margin-top: 6px;
+        color: #15398c;
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+    .ai-section-title:first-child {
+        margin-top: 0;
+    }
+
+    .ai-list {
+        margin: 0;
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .ai-list li {
+        color: #334155;
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    .ai-list li strong {
+        color: #0f172a;
+    }
+
+    .ai-paragraph {
+        margin: 0;
+        color: #334155;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- BANNER SELAMAT DATANG -->
+<div class="welcome-banner">
+    <div class="welcome-text">
+        <span class="welcome-tag">SMART SCHOOL PLATFORM</span>
+        <h1>Selamat Datang di PPDB SmartSchool!</h1>
+        <p>
+            Temukan informasi sekolah dan kenali kategori daya saing SMA, SMK, dan MA
+            berdasarkan data UTBK LTMPT tahun 2020–2022.
+        </p>
+        <div class="welcome-actions">
+            <a href="{% url 'klasifikasi' %}" class="btn-primary">
+                Mulai Klasifikasi
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="{% url 'rekomendasi' %}" class="btn-outline-light">
+                <i class="fas fa-magnifying-glass-chart"></i>
+                Cari Rekomendasi
+            </a>
+        </div>
+    </div>
+
+    <div class="welcome-illustration">
+        <i class="fas fa-graduation-cap"></i>
+        <div class="floating-icon icon-one">
+            <i class="fas fa-star"></i>
+        </div>
+        <div class="floating-icon icon-two">
+            <i class="fas fa-chart-line"></i>
+        </div>
+    </div>
+</div>
+
+<!-- RINGKASAN DATA -->
+<div class="section-heading">
+    <h2>Ringkasan Data Sekolah</h2>
+    <p>Informasi umum dari dataset Top 1.000 Sekolah UTBK LTMPT</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">
+            <i class="fas fa-school"></i>
+        </div>
+        <div class="stat-info">
+            <span>Total Sekolah Unik</span>
+            <h2>{{ total_sekolah }}</h2>
+            <small>Seluruh jenis sekolah</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon sky">
+            <i class="fas fa-building"></i>
+        </div>
+        <div class="stat-info">
+            <span>Sekolah SMA</span>
+            <h2>{{ total_sma }}</h2>
+            <small>Data SMA</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon yellow">
+            <i class="fas fa-book"></i>
+        </div>
+        <div class="stat-info">
+            <span>Sekolah SMK</span>
+            <h2>{{ total_smk }}</h2>
+            <small>Data SMK</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">
+            <i class="fas fa-landmark"></i>
+        </div>
+        <div class="stat-info">
+            <span>Sekolah MA</span>
+            <h2>{{ total_ma }}</h2>
+            <small>Data MA</small>
+        </div>
+    </div>
+</div>
+
+<!-- INFORMASI DATASET -->
+<div class="panel information-panel">
+    <div class="panel-heading">
+        <div>
+            <h3>Informasi Dataset</h3>
+            <p>Cakupan data yang digunakan dalam sistem</p>
+        </div>
+        <span class="panel-icon">
+            <i class="fas fa-circle-info"></i>
+        </span>
+    </div>
+
+    <div class="info-row">
+        <span>Periode Data</span>
+        <strong>2020–2022</strong>
+    </div>
+    <div class="info-row">
+        <span>Provinsi</span>
+        <strong>{{ total_provinsi }}</strong>
+    </div>
+    <div class="info-row">
+        <span>Rata-rata Nilai UTBK</span>
+        <strong>{{ rata_rata|floatformat:2 }}</strong>
+    </div>
+    <div class="info-row">
+        <span>Metode Klasifikasi</span>
+        <strong>Random Forest</strong>
+    </div>
+
+    <div class="info-note">
+        <i class="fas fa-circle-info"></i>
+        Dataset berisi sekolah yang tercatat dalam daftar 1.000 sekolah
+        teratas pada masing-masing tahun, bukan seluruh sekolah Indonesia.
+    </div>
+</div>
+
+<!-- VISUALISASI GRAFIK -->
+<div class="section-heading">
+    <h2>Visualisasi Data Sekolah</h2>
+    <p>Grafik persebaran data, perbandingan jenis sekolah, nilai UTBK, dan riwayat kategori daya saing</p>
+</div>
+
+<div class="dashboard-charts">
+    <div class="panel chart-panel">
+        <div class="panel-heading">
+            <div>
+                <h3>Jumlah Sekolah Berdasarkan Tahun</h3>
+                <p>Perbandingan jumlah data sekolah tahun 2020–2022</p>
+            </div>
+            <span class="panel-icon"><i class="fas fa-chart-column"></i></span>
+        </div>
+        <div class="chart-container"><canvas id="yearChart"></canvas></div>
+        <button type="button" class="btn-ai"
+            onclick="jelaskanGrafik('yearChart', 'Jumlah data sekolah berdasarkan tahun', 'yearExplanation', this)">
+            <i class="fas fa-wand-magic-sparkles"></i> Penjelasan AI
+        </button>
+        <div id="yearExplanation" class="ai-explanation" hidden></div>
+    </div>
+
+    <div class="panel chart-panel">
+        <div class="panel-heading">
+            <div>
+                <h3>Komposisi Jenis Sekolah</h3>
+                <p>Perbandingan SMA, SMK, dan MA</p>
+            </div>
+            <span class="panel-icon"><i class="fas fa-chart-pie"></i></span>
+        </div>
+        <div class="chart-container"><canvas id="typeChart"></canvas></div>
+        <button type="button" class="btn-ai"
+            onclick="jelaskanGrafik('typeChart', 'Komposisi jumlah sekolah berdasarkan jenis SMA, SMK, dan MA', 'typeExplanation', this)">
+            <i class="fas fa-wand-magic-sparkles"></i> Penjelasan AI
+        </button>
+        <div id="typeExplanation" class="ai-explanation" hidden></div>
+    </div>
+
+    <div class="panel chart-panel">
+        <div class="panel-heading">
+            <div>
+                <h3>10 Sekolah dengan Nilai UTBK Tertinggi</h3>
+                <p>Berdasarkan nilai UTBK tahun 2022</p>
+            </div>
+            <span class="panel-icon"><i class="fas fa-chart-line"></i></span>
+        </div>
+        <div class="chart-container"><canvas id="topChart"></canvas></div>
+        <button type="button" class="btn-ai"
+            onclick="jelaskanGrafik('topChart', 'Sepuluh sekolah dengan nilai UTBK tertinggi tahun 2022', 'topExplanation', this)">
+            <i class="fas fa-wand-magic-sparkles"></i> Penjelasan AI
+        </button>
+        <div id="topExplanation" class="ai-explanation" hidden></div>
+    </div>
+
+    <div class="panel chart-panel">
+        <div class="panel-heading">
+            <div>
+                <h3>Distribusi Kategori Daya Saing</h3>
+                <p>Jumlah hasil klasifikasi yang telah dilakukan</p>
+            </div>
+            <span class="panel-icon"><i class="fas fa-chart-pie"></i></span>
+        </div>
+        <div class="chart-container"><canvas id="categoryChart"></canvas></div>
+        <button type="button" class="btn-ai"
+            onclick="jelaskanGrafik('categoryChart', 'Distribusi kategori daya saing dari riwayat prediksi', 'categoryExplanation', this)">
+            <i class="fas fa-wand-magic-sparkles"></i> Penjelasan AI
+        </button>
+        <div id="categoryExplanation" class="ai-explanation" hidden></div>
+    </div>
+</div>
+
+<!-- TABEL SEKOLAH TERATAS -->
+<div class="panel ranking-panel">
+    <div class="panel-heading">
+        <div>
+            <h3>Sekolah dengan Ranking Teratas</h3>
+            <p>Lima sekolah teratas berdasarkan data tahun 2022</p>
+        </div>
+        <a href="{% url 'data_sekolah' %}" class="text-link">
+            Lihat Semua <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Ranking</th>
+                    <th>Nama Sekolah</th>
+                    <th>Jenis</th>
+                    <th>Kabupaten/Kota</th>
+                    <th>Nilai UTBK</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sekolah in sekolah_teratas %}
+                <tr>
+                    <td><span class="rank-number">#{{ sekolah.ranking }}</span></td>
+                    <td><strong>{{ sekolah.nama_sekolah }}</strong></td>
+                    <td><span class="type-badge">{{ sekolah.jenis }}</span></td>
+                    <td>{{ sekolah.kab_kota }}</td>
+                    <td><strong>{{ sekolah.nilai_utbk|floatformat:3 }}</strong></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty-data">Belum ada data sekolah.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{{ data_tahun|json_script:"year-data" }}
+{{ data_jenis|json_script:"type-data" }}
+{{ data_top|json_script:"top-data" }}
+{{ data_kategori|json_script:"category-data" }}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const yearData = JSON.parse(document.getElementById("year-data").textContent);
+    const typeData = JSON.parse(document.getElementById("type-data").textContent);
+    const topData = JSON.parse(document.getElementById("top-data").textContent);
+    const categoryData = JSON.parse(document.getElementById("category-data").textContent);
+
+    new Chart(document.getElementById("yearChart"), {
+        type: "bar",
+        data: {
+            labels: yearData.map(item => item.tahun),
+            datasets: [{
+                label: "Jumlah Data Sekolah",
+                data: yearData.map(item => item.total),
+                backgroundColor: ["#38BDF8", "#1D63FF", "#FACC15"],
+                borderRadius: 10,
+                maxBarThickness: 64
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, ticks: { precision: 0 } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    new Chart(document.getElementById("typeChart"), {
+        type: "doughnut",
+        data: {
+            labels: typeData.map(item => item.jenis),
+            datasets: [{
+                data: typeData.map(item => item.total),
+                backgroundColor: ["#1D63FF", "#FACC15", "#0EA5E9"],
+                borderWidth: 3,
+                borderColor: "#ffffff"
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: "bottom" } }
+        }
+    });
+
+    new Chart(document.getElementById("topChart"), {
+        type: "bar",
+        data: {
+            labels: topData.map(item => item.nama_sekolah),
+            datasets: [{
+                label: "Nilai UTBK",
+                data: topData.map(item => item.nilai_utbk),
+                backgroundColor: "#1D63FF",
+                hoverBackgroundColor: "#FACC15",
+                borderRadius: 8
+            }]
+        },
+        options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { beginAtZero: true },
+                y: { grid: { display: false } }
+            }
+        }
+    });
+
+    new Chart(document.getElementById("categoryChart"), {
+        type: "pie",
+        data: {
+            labels: categoryData.map(item => item.kategori),
+            datasets: [{
+                data: categoryData.map(item => item.total),
+                backgroundColor: ["#10B981", "#FACC15", "#F43F5E"],
+                borderWidth: 3,
+                borderColor: "#ffffff"
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: "bottom" } }
+        }
+    });
+});
+
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== "") {
+        const cookies = document.cookie.split(";");
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+            if (cookie.startsWith(name + "=")) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+function escapeHtml(text) {
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function formatInlineMarkdown(text) {
+    return escapeHtml(text)
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.+?)\*/g, "<em>$1</em>");
+}
+
+function renderPenjelasanRapi(teks) {
+    const lines = teks.split(/\r?\n/);
+    let html = '<div class="ai-content">';
+    let inList = false;
+
+    for (let rawLine of lines) {
+        const line = rawLine.trim();
+
+        if (!line) {
+            if (inList) {
+                html += "</ul>";
+                inList = false;
+            }
+            continue;
+        }
+
+        // Heading seperti "### Judul" atau "**Judul**"
+        if (/^#{1,4}\s+/.test(line)) {
+            if (inList) {
+                html += "</ul>";
+                inList = false;
+            }
+            const titleText = line.replace(/^#{1,4}\s+/, "");
+            html += `<div class="ai-section-title">${formatInlineMarkdown(titleText)}</div>`;
+        } else if (/^\*\*(.+?)\*\*:?$/.test(line)) {
+            if (inList) {
+                html += "</ul>";
+                inList = false;
+            }
+            const titleText = line.replace(/^\*\*(.+?)\*\*:?$/, "$1");
+            html += `<div class="ai-section-title">${escapeHtml(titleText)}</div>`;
+        } else if (/^[-*•]\s+/.test(line)) {
+            if (!inList) {
+                html += '<ul class="ai-list">';
+                inList = true;
+            }
+            const itemText = line.replace(/^[-*•]\s+/, "");
+            html += `<li>${formatInlineMarkdown(itemText)}</li>`;
+        } else {
+            if (inList) {
+                html += "</ul>";
+                inList = false;
+            }
+            html += `<p class="ai-paragraph">${formatInlineMarkdown(line)}</p>`;
+        }
+    }
+
+    if (inList) {
+        html += "</ul>";
+    }
+
+    html += "</div>";
+    return html;
+}
+
+async function jelaskanGrafik(chartId, judul, explanationId, button) {
+    const chart = Chart.getChart(chartId);
+    const area = document.getElementById(explanationId);
+    if (!chart) {
+        area.hidden = false;
+        area.textContent = "Grafik belum tersedia.";
+        return;
+    }
+    if (button.disabled) return;
+
+    button.disabled = true;
+    const teksAwal = button.innerHTML;
+    button.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Sedang Menganalisis...`;
+    area.hidden = false;
+    area.innerHTML = `<div class="ai-loading"><i class="fas fa-spinner fa-spin"></i> AI sedang menganalisis grafik...</div>`;
+
+    try {
+        const response = await fetch("{% url 'penjelasan_grafik' %}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": getCookie("csrftoken")
+            },
+            body: JSON.stringify({
+                judul: judul,
+                labels: chart.data.labels,
+                values: chart.data.datasets[0].data
+            })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Gagal mendapatkan penjelasan AI.");
+        }
+
+        area.innerHTML = `
+            <h4><i class="fas fa-robot"></i> Analisis AI</h4>
+            ${renderPenjelasanRapi(result.penjelasan)}
+        `;
+    } catch (error) {
+        area.textContent = "Tidak dapat mengambil penjelasan AI: " + error.message;
+    } finally {
+        button.disabled = false;
+        button.innerHTML = teksAwal;
+    }
+}
+</script>
+
+{% endblock %}

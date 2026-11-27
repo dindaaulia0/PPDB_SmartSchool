@@ -1,0 +1,144 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}PPDB SmartSchool{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'sekolah/css/style.css' %}?v=3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+
+            <div>
+                <h2>SmartSchool</h2>
+                <span>PPDB Intelligence</span>
+            </div>
+        </div>
+
+        <div class="menu-label">MENU UTAMA</div>
+
+        <nav class="menu">
+            <a href="{% url 'dashboard' %}"
+               class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                <i class="fas fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{% url 'data_sekolah' %}"
+               class="{% if request.resolver_match.url_name == 'data_sekolah' %}active{% endif %}">
+                <i class="fas fa-school"></i>
+                <span>Data Sekolah</span>
+            </a>
+
+            <a href="{% url 'klasifikasi' %}"
+               class="{% if request.resolver_match.url_name == 'klasifikasi' %}active{% endif %}">
+                <i class="fas fa-brain"></i>
+                <span>Klasifikasi</span>
+            </a>
+
+            <a href="{% url 'rekomendasi' %}"
+               class="{% if request.resolver_match.url_name == 'rekomendasi' %}active{% endif %}">
+                <i class="fas fa-magnifying-glass-chart"></i>
+                <span>Rekomendasi</span>
+            </a>
+
+            <a href="{% url 'riwayat' %}"
+               class="{% if request.resolver_match.url_name == 'riwayat' %}active{% endif %}">
+                <i class="fas fa-clock-rotate-left"></i>
+                <span>Riwayat Prediksi</span>
+            </a>
+        </nav>
+
+        <div class="menu-label">LAINNYA</div>
+
+        <nav class="menu">
+            <a href="{% url 'tentang' %}"
+               class="{% if request.resolver_match.url_name == 'tentang' %}active{% endif %}">
+                <i class="fas fa-circle-info"></i>
+                <span>Tentang Sistem</span>
+            </a>
+
+            <a href="/admin/">
+                <i class="fas fa-user-shield"></i>
+                <span>Administrator</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="footer-icon">
+                <i class="fas fa-lightbulb"></i>
+            </div>
+
+            <p>
+                Temukan sekolah yang sesuai dengan potensi
+                dan tujuan pendidikanmu.
+            </p>
+
+            <span>© 2026 SmartSchool</span>
+        </div>
+
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <h3>{% block page_heading %}Dashboard{% endblock %}</h3>
+                <p>
+                    {% block page_subheading %}
+                    Sistem Informasi Klasifikasi Daya Saing Sekolah
+                    {% endblock %}
+                </p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="topbar-date">
+                    <i class="fas fa-sparkles"></i>
+                    PPDB SmartSchool
+                </div>
+
+                <div class="profile-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- ISI HALAMAN -->
+        <section class="page-content">
+            {% block content %}{% endblock %}
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            PPDB SmartSchool · Sistem Klasifikasi Kategori Daya Saing Sekolah (UTBK LTMPT 2020–2022)
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

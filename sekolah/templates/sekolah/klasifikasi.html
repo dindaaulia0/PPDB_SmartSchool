@@ -1,0 +1,162 @@
+{% extends 'sekolah/base.html' %}
+
+{% block title %}Klasifikasi Sekolah | PPDB SmartSchool{% endblock %}
+{% block page_heading %}Klasifikasi Sekolah{% endblock %}
+{% block page_subheading %}Prediksi kategori daya saing sekolah menggunakan Random Forest{% endblock %}
+
+{% block content %}
+
+<div class="ks-page">
+
+    <div class="ks-heading">
+        <h2>Klasifikasi Daya Saing Sekolah</h2>
+        <p>Pilih lokasi, sekolah, dan tahun data untuk mengetahui kategori daya saingnya.</p>
+    </div>
+
+    <div class="ks-card">
+        <h3><i class="fas fa-school"></i> Pilih Sekolah</h3>
+        <p class="ks-description">
+            Tentukan provinsi, kabupaten/kota, nama sekolah, dan tahun data secara berurutan.
+        </p>
+
+        <form method="GET" action="{% url 'klasifikasi' %}">
+            <div class="ks-field">
+                <label for="provinsi">Provinsi</label>
+                <select name="provinsi" id="provinsi" class="ks-school-select" onchange="this.form.submit()">
+                    <option value="">-- Pilih Provinsi --</option>
+                    {% for item in daftar_provinsi %}
+                    <option value="{{ item }}" {% if provinsi == item %}selected{% endif %}>{{ item }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            {% if provinsi %}
+            <div class="ks-field">
+                <label for="kab_kota">Kabupaten/Kota</label>
+                <select name="kab_kota" id="kab_kota" class="ks-school-select" onchange="this.form.submit()">
+                    <option value="">-- Pilih Kabupaten/Kota --</option>
+                    {% for item in daftar_kota %}
+                    <option value="{{ item }}" {% if kab_kota == item %}selected{% endif %}>{{ item }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+
+            {% if kab_kota %}
+            <div class="ks-field">
+                <label for="npsn">Nama Sekolah</label>
+                <select name="npsn" id="npsn" class="ks-school-select" onchange="this.form.submit()">
+                    <option value="">-- Pilih Nama Sekolah --</option>
+                    {% for sekolah in daftar_sekolah %}
+                    <option value="{{ sekolah.npsn }}" {% if npsn == sekolah.npsn %}selected{% endif %}>
+                        {{ sekolah.nama_sekolah }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+
+            {% if npsn %}
+            <div class="ks-field">
+                <label for="tahun">Tahun Data</label>
+                <select name="tahun" id="tahun" class="ks-school-select" onchange="this.form.submit()">
+                    <option value="">-- Pilih Tahun Data --</option>
+                    {% for item in daftar_tahun %}
+                    <option value="{{ item }}" {% if tahun == item|stringformat:"s" %}selected{% endif %}>{{ item }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+        </form>
+
+        {% if npsn and tahun %}
+        <form method="POST" action="{% url 'klasifikasi' %}">
+            {% csrf_token %}
+            <input type="hidden" name="provinsi" value="{{ provinsi }}">
+            <input type="hidden" name="kab_kota" value="{{ kab_kota }}">
+            <input type="hidden" name="npsn" value="{{ npsn }}">
+            <input type="hidden" name="tahun" value="{{ tahun }}">
+
+            <button type="submit" class="ks-submit">
+                <i class="fas fa-brain"></i>
+                Klasifikasikan Sekolah
+            </button>
+        </form>
+        {% endif %}
+
+        {% if pesan_error %}
+        <div class="ks-error">
+            <i class="fas fa-triangle-exclamation"></i>
+            {{ pesan_error }}
+        </div>
+        {% endif %}
+    </div>
+
+    {% if hasil and sekolah_terpilih %}
+    <div class="ks-prediction-card">
+        <h3>Hasil Klasifikasi</h3>
+        <h2>{{ sekolah_terpilih.nama_sekolah }}</h2>
+        <p>{{ sekolah_terpilih.kab_kota }}, {{ sekolah_terpilih.provinsi }}</p>
+
+        <div class="ks-result-category">
+            <span>Kategori Daya Saing</span>
+            <div class="ks-result-badge kategori-{{ hasil|lower }}">
+                {{ hasil }}
+            </div>
+        </div>
+
+        <div class="ks-result-info">
+            <div>
+                <span>Nilai UTBK</span>
+                <strong>{{ sekolah_terpilih.nilai_utbk|floatformat:3 }}</strong>
+            </div>
+            <div>
+                <span>Ranking Nasional</span>
+                <strong>#{{ sekolah_terpilih.ranking }}</strong>
+            </div>
+            <div>
+                <span>Tahun Data</span>
+                <strong>{{ sekolah_terpilih.tahun }}</strong>
+            </div>
+        </div>
+
+        <a href="{% url 'riwayat' %}" class="ks-history-link">
+            <i class="fas fa-clock-rotate-left"></i>
+            Lihat Riwayat Prediksi
+        </a>
+    </div>
+    {% endif %}
+
+    <div class="ks-information">
+        <div class="ks-information-heading">
+            <i class="fas fa-circle-info"></i>
+            Panduan Kategori Daya Saing
+        </div>
+        <div class="ks-category-guide">
+            <div class="ks-guide-item">
+                <span class="ks-guide-dot dot-high"></span>
+                <div>
+                    <strong>Tinggi</strong>
+                    <p>Sekolah berada pada kelompok peringkat atas dengan tingkat persaingan sangat ketat.</p>
+                </div>
+            </div>
+            <div class="ks-guide-item">
+                <span class="ks-guide-dot dot-medium"></span>
+                <div>
+                    <strong>Sedang</strong>
+                    <p>Sekolah memiliki capaian nilai UTBK menengah yang kompetitif di tingkat nasional.</p>
+                </div>
+            </div>
+            <div class="ks-guide-item">
+                <span class="ks-guide-dot dot-low"></span>
+                <div>
+                    <strong>Rendah</strong>
+                    <p>Sekolah tetap masuk Top 1.000 LTMPT dengan tingkat persaingan relatif lebih terjangkau.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

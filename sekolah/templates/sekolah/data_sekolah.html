@@ -1,0 +1,99 @@
+{% extends 'sekolah/base.html' %}
+{% block title %}Data Sekolah | SmartSchool{% endblock %}
+{% block page_heading %}Data Sekolah{% endblock %}
+{% block page_subheading %}Daftar lengkap sekolah berdasarkan data UTBK LTMPT 2020–2022{% endblock %}
+
+{% block content %}
+<div class="section-heading">
+    <h2>Daftar Data Sekolah</h2>
+    <p>Jelajahi sekolah berdasarkan nama, NPSN, jenis, tahun, dan provinsi.</p>
+</div>
+
+<div class="panel">
+    <form method="GET" class="filter-form">
+        <input type="text" name="q" placeholder="Cari nama sekolah, NPSN, atau kota..." value="{{ keyword }}">
+
+        <select name="jenis">
+            <option value="">Semua Jenis</option>
+            <option value="SMA" {% if jenis == "SMA" %}selected{% endif %}>SMA</option>
+            <option value="SMK" {% if jenis == "SMK" %}selected{% endif %}>SMK</option>
+            <option value="MA" {% if jenis == "MA" %}selected{% endif %}>MA</option>
+        </select>
+
+        <select name="tahun">
+            <option value="">Semua Tahun</option>
+            <option value="2020" {% if tahun == "2020" %}selected{% endif %}>2020</option>
+            <option value="2021" {% if tahun == "2021" %}selected{% endif %}>2021</option>
+            <option value="2022" {% if tahun == "2022" %}selected{% endif %}>2022</option>
+        </select>
+
+        <select name="provinsi">
+            <option value="">Semua Provinsi</option>
+            {% for p in daftar_provinsi %}
+            <option value="{{ p }}" {% if provinsi == p %}selected{% endif %}>{{ p }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn-primary">
+            <i class="fas fa-search"></i>
+            Cari Data
+        </button>
+        <a href="{% url 'data_sekolah' %}" class="btn-reset">
+            <i class="fas fa-rotate-left"></i>
+            Reset
+        </a>
+    </form>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Ranking</th>
+                    <th>Nama Sekolah</th>
+                    <th>NPSN</th>
+                    <th>Jenis</th>
+                    <th>Kab/Kota</th>
+                    <th>Provinsi</th>
+                    <th>Nilai UTBK</th>
+                    <th>Tahun</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in halaman %}
+                <tr>
+                    <td><span class="rank-number">#{{ s.ranking|default:"-" }}</span></td>
+                    <td><strong>{{ s.nama_sekolah }}</strong></td>
+                    <td>{{ s.npsn }}</td>
+                    <td><span class="type-badge">{{ s.jenis }}</span></td>
+                    <td>{{ s.kab_kota }}</td>
+                    <td>{{ s.provinsi }}</td>
+                    <td><strong>{{ s.nilai_utbk|floatformat:3 }}</strong></td>
+                    <td>{{ s.tahun }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="8" class="empty-data">Data sekolah tidak ditemukan.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pagination">
+        <div>
+            Halaman {{ halaman.number }} dari {{ halaman.paginator.num_pages }}
+        </div>
+        <div class="pagination-navigation">
+            {% if halaman.has_previous %}
+                <a href="?page=1&q={{ keyword|urlencode }}&jenis={{ jenis|urlencode }}&tahun={{ tahun }}&provinsi={{ provinsi|urlencode }}">Awal</a>
+                <a href="?page={{ halaman.previous_page_number }}&q={{ keyword|urlencode }}&jenis={{ jenis|urlencode }}&tahun={{ tahun }}&provinsi={{ provinsi|urlencode }}">Sebelumnya</a>
+            {% endif %}
+
+            <span class="pagination-current">{{ halaman.number }} / {{ halaman.paginator.num_pages }}</span>
+
+            {% if halaman.has_next %}
+                <a href="?page={{ halaman.next_page_number }}&q={{ keyword|urlencode }}&jenis={{ jenis|urlencode }}&tahun={{ tahun }}&provinsi={{ provinsi|urlencode }}">Berikutnya</a>
+                <a href="?page={{ halaman.paginator.num_pages }}&q={{ keyword|urlencode }}&jenis={{ jenis|urlencode }}&tahun={{ tahun }}&provinsi={{ provinsi|urlencode }}">Akhir</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

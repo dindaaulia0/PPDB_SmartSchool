@@ -1,0 +1,202 @@
+{% extends "sekolah/base.html" %}
+
+{% block title %}Riwayat Prediksi | SmartSchool{% endblock %}
+{% block page_heading %}Riwayat Prediksi{% endblock %}
+
+{% block page_subheading %}
+Daftar hasil klasifikasi sekolah yang pernah dilakukan
+{% endblock %}
+
+{% block content %}
+
+<div class="riwayat-page">
+
+    <!-- JUDUL HALAMAN -->
+    <div class="page-heading">
+        <div>
+            <h2>Riwayat Klasifikasi</h2>
+            <p>
+                Lihat kembali sekolah yang pernah diklasifikasikan
+                beserta hasil prediksi daya saingnya.
+            </p>
+        </div>
+    </div>
+
+    <!-- RINGKASAN -->
+    <div class="riwayat-summary">
+        <div class="riwayat-summary-icon">
+            <i class="fas fa-clock-rotate-left"></i>
+        </div>
+
+        <div>
+            <span>Total Prediksi</span>
+            <strong>{{ total_riwayat }}</strong>
+            <small>Seluruh riwayat klasifikasi tersimpan</small>
+        </div>
+    </div>
+
+    <!-- TABEL RIWAYAT -->
+    <div class="riwayat-card">
+
+        <div class="riwayat-card-heading">
+            <div>
+                <h3>Daftar Riwayat Prediksi</h3>
+                <p>
+                    Informasi sekolah dan hasil klasifikasi berdasarkan data UTBK.
+                </p>
+            </div>
+
+            <span class="riwayat-total">
+                {{ total_riwayat }} Data
+            </span>
+        </div>
+
+        {% if halaman.object_list %}
+
+        <div class="table-responsive">
+
+            <table class="riwayat-table">
+
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Nama Sekolah</th>
+                        <th>NPSN</th>
+                        <th>Nilai UTBK</th>
+                        <th>Tahun</th>
+                        <th>Jenis Sekolah</th>
+                        <th>Kategori</th>
+                        <th>Tanggal Prediksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for data in halaman %}
+
+                    <tr>
+                        <td>{{ forloop.counter0|add:halaman.start_index }}</td>
+
+                        <td class="nama-sekolah">
+                            {% if data.nama_sekolah %}
+                                <strong>{{ data.nama_sekolah }}</strong>
+                            {% else %}
+                                <span class="data-lama">
+                                    Nama belum tersimpan
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ data.npsn|default:"-" }}
+                        </td>
+
+                        <td class="nilai-sekolah">
+                            {{ data.nilai_utbk|floatformat:2 }}
+                        </td>
+
+                        <td>
+                            {{ data.tahun }}
+                        </td>
+
+                        <td>
+                            <span class="jenis-badge">
+                                {{ data.jenis }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="kategori-badge kategori-{{ data.kategori|lower }}">
+                                {{ data.kategori }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ data.tanggal_prediksi|date:"d-m-Y H:i" }}
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- PAGINATION -->
+        {% if halaman.has_other_pages %}
+
+        <div class="riwayat-pagination">
+
+            <div class="pagination-info">
+                Menampilkan {{ halaman.start_index }}–{{ halaman.end_index }}
+                dari {{ total_riwayat }} data
+            </div>
+
+            <div class="pagination-navigation">
+
+                {% if halaman.has_previous %}
+                    <a href="?page={{ halaman.previous_page_number }}"
+                       class="pagination-link">
+                        <i class="fas fa-chevron-left"></i>
+                        Sebelumnya
+                    </a>
+                {% endif %}
+
+                <span class="pagination-current">
+                    {{ halaman.number }} / {{ halaman.paginator.num_pages }}
+                </span>
+
+                {% if halaman.has_next %}
+                    <a href="?page={{ halaman.next_page_number }}"
+                       class="pagination-link">
+                        Selanjutnya
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        {% else %}
+
+        <!-- KONDISI BELUM ADA RIWAYAT -->
+        <div class="riwayat-empty">
+
+            <div class="empty-icon">
+                <i class="fas fa-folder-open"></i>
+            </div>
+
+            <h3>Belum Ada Riwayat Prediksi</h3>
+
+            <p>
+                Kamu belum melakukan klasifikasi sekolah.
+                Hasil prediksi akan tersimpan dan muncul di halaman ini.
+            </p>
+
+            <a href="{% url 'klasifikasi' %}" class="btn-mulai-klasifikasi">
+                <i class="fas fa-brain"></i>
+                Mulai Klasifikasi
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- INFORMASI -->
+    <div class="riwayat-information">
+        <i class="fas fa-circle-info"></i>
+        Riwayat menyimpan identitas sekolah dan hasil prediksi pada saat
+        klasifikasi dilakukan. Data riwayat lama yang belum memiliki
+        identitas sekolah akan ditandai secara khusus.
+    </div>
+
+</div>
+
+{% endblock %}

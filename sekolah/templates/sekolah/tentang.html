@@ -1,0 +1,469 @@
+{% extends 'sekolah/base.html' %}
+
+{% block title %}Tentang Sistem | PPDB SmartSchool{% endblock %}
+{% block page_heading %}Tentang Sistem{% endblock %}
+{% block page_subheading %}Latar belakang masalah, solusi, metode, dan sumber data PPDB SmartSchool{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    /* HERO BANNER */
+    .about-hero-banner {
+        position: relative;
+        overflow: hidden;
+        padding: 36px 40px;
+        border-radius: 22px;
+        background: linear-gradient(120deg, #15398c 0%, #1d63ff 58%, #0ea5e9 100%);
+        color: #ffffff;
+        box-shadow: 0 16px 34px rgba(29, 99, 255, 0.22);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+    }
+
+    .about-hero-banner::after {
+        content: "";
+        position: absolute;
+        right: -50px;
+        top: -50px;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(250, 204, 21, 0.38) 0%, rgba(250, 204, 21, 0) 70%);
+        pointer-events: none;
+    }
+
+    .about-hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 720px;
+    }
+
+    .about-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(250, 204, 21, 0.2);
+        border: 1px solid rgba(250, 204, 21, 0.55);
+        color: #facc15;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        margin-bottom: 14px;
+    }
+
+    .about-hero-content h2 {
+        font-size: 28px;
+        font-weight: 800;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        letter-spacing: -0.5px;
+    }
+
+    .about-hero-content p {
+        color: #e0f2fe;
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .about-hero-badge {
+        position: relative;
+        z-index: 1;
+        width: 110px;
+        height: 110px;
+        flex: 0 0 110px;
+        border-radius: 26px;
+        background: #facc15;
+        color: #15398c;
+        display: grid;
+        place-items: center;
+        font-size: 46px;
+        box-shadow: 0 14px 28px rgba(250, 204, 21, 0.35);
+    }
+
+    /* LATAR BELAKANG MASALAH & SOLUSI */
+    .problem-solution-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 22px;
+    }
+
+    .problem-box,
+    .solution-box {
+        background: #ffffff;
+        border: 1px solid #e2eaf6;
+        border-radius: 18px;
+        padding: 26px 28px;
+        box-shadow: 0 6px 18px rgba(29, 99, 255, 0.05);
+    }
+
+    .problem-box {
+        border-top: 5px solid #facc15;
+    }
+
+    .solution-box {
+        border-top: 5px solid #1d63ff;
+        background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+    }
+
+    .box-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .box-icon {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+    }
+
+    .box-icon.yellow {
+        background: #fef9c3;
+        color: #ca8a04;
+    }
+
+    .box-icon.blue {
+        background: #eaf2ff;
+        color: #1d63ff;
+    }
+
+    .box-header h3 {
+        font-size: 17px;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 2px;
+    }
+
+    .box-header span {
+        font-size: 12px;
+        color: #64748b;
+    }
+
+    .problem-intro {
+        font-size: 13.5px;
+        color: #334155;
+        line-height: 1.75;
+        margin-bottom: 16px;
+    }
+
+    .problem-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .problem-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #f8fbff;
+        border: 1px solid #e2eaf6;
+        font-size: 13px;
+        color: #334155;
+        line-height: 1.6;
+    }
+
+    .problem-list li i {
+        margin-top: 3px;
+        color: #f59e0b;
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+
+    .solution-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .solution-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 1px solid #cfe0ff;
+        font-size: 13px;
+        color: #334155;
+        line-height: 1.6;
+    }
+
+    .solution-list li i {
+        margin-top: 3px;
+        color: #1d63ff;
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+
+    /* 3 KARTU TEKNOLOGI & DATA */
+    .tech-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .tech-card {
+        background: #ffffff;
+        border: 1px solid #e2eaf6;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 6px 18px rgba(29, 99, 255, 0.05);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tech-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 28px rgba(21, 57, 140, 0.1);
+    }
+
+    .tech-card h3 {
+        font-size: 16px;
+        font-weight: 800;
+        color: #0f172a;
+        margin: 14px 0 8px;
+    }
+
+    .tech-card p {
+        font-size: 13px;
+        color: #64748b;
+        line-height: 1.7;
+    }
+
+    /* DISCLAIMER BOX */
+    .about-disclaimer {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px 22px;
+        border-radius: 14px;
+        background: #fef9c3;
+        border: 1px solid #fde047;
+        border-left: 5px solid #f59e0b;
+        color: #713f12;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .about-disclaimer i {
+        font-size: 20px;
+        color: #d97706;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+
+    @media (max-width: 1024px) {
+        .problem-solution-grid {
+            grid-template-columns: 1fr;
+        }
+        .tech-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .about-hero-banner {
+            padding: 26px 22px;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .about-hero-badge {
+            display: none;
+        }
+        .about-hero-content h2 {
+            font-size: 22px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="about-wrapper">
+
+    <!-- HERO BANNER -->
+    <div class="about-hero-banner">
+        <div class="about-hero-content">
+            <span class="about-pill">
+                <i class="fas fa-graduation-cap"></i>
+                TENTANG PPDB SMARTSCHOOL
+            </span>
+            <h2>Membantu Memilih Sekolah Secara Lebih Objektif & Berbasis Data</h2>
+            <p>
+                PPDB SmartSchool adalah aplikasi sistem cerdas berbasis web yang dirancang
+                untuk mengklasifikasikan kategori daya saing SMA, SMK, dan MA di Indonesia
+                berdasarkan data historis nilai UTBK LTMPT tahun 2020–2022.
+            </p>
+        </div>
+
+        <div class="about-hero-badge">
+            <i class="fas fa-school"></i>
+        </div>
+    </div>
+
+    <!-- LATAR BELAKANG MASALAH & SOLUSI -->
+    <div class="problem-solution-grid">
+
+        <!-- MASALAH -->
+        <div class="problem-box">
+            <div class="box-header">
+                <div class="box-icon yellow">
+                    <i class="fas fa-circle-exclamation"></i>
+                </div>
+                <div>
+                    <h3>Mengapa Sistem Ini Dibuat?</h3>
+                    <span>Latar belakang permasalahan yang melandasi PPDB SmartSchool</span>
+                </div>
+            </div>
+
+            <p class="problem-intro">
+                Setiap tahun saat masa <strong>Penerimaan Peserta Didik Baru (PPDB)</strong>,
+                calon siswa dan orang tua sering menghadapi kebingungan dalam memilih sekolah
+                lanjutan (SMA, SMK, atau MA) yang sesuai dengan target akademik dan tingkat persaingannya.
+            </p>
+
+            <ul class="problem-list">
+                <li>
+                    <i class="fas fa-triangle-exclamation"></i>
+                    <div>
+                        <strong>Informasi Daya Saing Belum Terstruktur:</strong> Data peringkat dan
+                        nilai UTBK LTMPT tersebar dalam ribuan baris angka mentah dari tahun ke tahun,
+                        sehingga sulit dibaca dan dibandingkan secara cepat oleh masyarakat umum.
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-triangle-exclamation"></i>
+                    <div>
+                        <strong>Pemilihan Sekolah Masih Bersifat Subjektif:</strong> Banyak calon siswa
+                        hanya mengandalkan opini sekitar atau sekadar "ikut-ikutan" tanpa melihat
+                        gambaran objektif tingkat persaingan sekolah tujuan.
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-triangle-exclamation"></i>
+                    <div>
+                        <strong>Sulit Memetakan Kategori Persaingan:</strong> Belum adanya pengelompokan
+                        yang jelas mengenai sekolah dengan kategori daya saing <em>Tinggi</em>,
+                        <em>Sedang</em>, maupun <em>Rendah</em> berdasarkan wilayah dan jenis sekolah.
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- SOLUSI -->
+        <div class="solution-box">
+            <div class="box-header">
+                <div class="box-icon blue">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div>
+                    <h3>Solusi PPDB SmartSchool</h3>
+                    <span>Bagaimana sistem ini menjawab permasalahan tersebut</span>
+                </div>
+            </div>
+
+            <p class="problem-intro">
+                Sistem ini mengolah data historis UTBK LTMPT menggunakan pendekatan
+                <strong>Machine Learning</strong> agar informasi daya saing sekolah dapat diakses
+                dengan mudah, cepat, dan terukur.
+            </p>
+
+            <ul class="solution-list">
+                <li>
+                    <i class="fas fa-circle-check"></i>
+                    <div>
+                        <strong>Klasifikasi Otomatis:</strong> Memprediksi kategori daya saing sekolah
+                        (Tinggi, Sedang, Rendah) secara instan hanya dengan memilih lokasi dan nama sekolah.
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-circle-check"></i>
+                    <div>
+                        <strong>Rekomendasi Terarah:</strong> Menyaring daftar sekolah berdasarkan provinsi,
+                        jenis (SMA/SMK/MA), tahun data, dan kategori daya saing yang diinginkan.
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-circle-check"></i>
+                    <div>
+                        <strong>Visualisasi & Penjelasan AI:</strong> Menyajikan grafik interaktif yang
+                        dilengkapi analisis otomatis berbasis AI agar mudah dipahami siapa saja.
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- METODE, DATA, DAN FITUR -->
+    <div class="tech-grid">
+        <div class="tech-card">
+            <div class="box-icon blue">
+                <i class="fas fa-brain"></i>
+            </div>
+            <h3>Metode Sistem Cerdas</h3>
+            <p>
+                Menggunakan algoritma <strong>Random Forest Classifier</strong> dari pustaka
+                <em>Scikit-learn</em> yang melatih banyak pohon keputusan secara bersamaan
+                sehingga hasil klasifikasi lebih stabil dan akurat.
+            </p>
+        </div>
+
+        <div class="tech-card">
+            <div class="box-icon yellow">
+                <i class="fas fa-database"></i>
+            </div>
+            <h3>Sumber Dataset</h3>
+            <p>
+                Bersumber dari dataset <strong>Top 1.000 Sekolah UTBK LTMPT</strong> tahun
+                2020, 2021, dan 2022 yang mencakup variabel ranking nasional, nilai UTBK,
+                jenis sekolah, kabupaten/kota, serta provinsi.
+            </p>
+        </div>
+
+        <div class="tech-card">
+            <div class="box-icon blue">
+                <i class="fas fa-clock-rotate-left"></i>
+            </div>
+            <h3>Riwayat & Evaluasi</h3>
+            <p>
+                Setiap hasil klasifikasi tersimpan otomatis pada halaman <strong>Riwayat Prediksi</strong>
+                dan terhubung langsung dengan grafik distribusi kategori di Dashboard untuk
+                memantau pola pencarian pengguna.
+            </p>
+        </div>
+    </div>
+
+    <!-- CATATAN PENTING -->
+    <div class="about-disclaimer">
+        <i class="fas fa-circle-info"></i>
+        <div>
+            <strong>Catatan & Batasan Sistem:</strong> Hasil klasifikasi kategori daya saing
+            (<strong>Tinggi</strong>, <strong>Sedang</strong>, dan <strong>Rendah</strong>)
+            dihasilkan berdasarkan data historis 1.000 sekolah teratas UTBK LTMPT tahun 2020–2022.
+            Informasi ini berfungsi sebagai bahan referensi dan pertimbangan awal dalam memilih sekolah,
+            bukan sebagai jaminan kelulusan atau penerimaan PPDB.
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
