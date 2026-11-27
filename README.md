@@ -16,7 +16,7 @@ Setiap tahun pada masa Penerimaan Peserta Didik Baru (PPDB), calon peserta didik
 - **Framework Web:** Django (Python) dengan penyimpanan database SQLite untuk data sekolah dan riwayat prediksi.
 
 ## Hasil & evaluasi
-- **Akurasi Uji Model:** `akurasi': 0.996661101836394`
+- **Akurasi Uji Model:** `akurasi: 0.996661101836394`
 - **Contoh Uji Kasus Aplikasi:**
 
 | No | Fitur yang Diuji | Input / Skenario | Hasil yang Diharapkan | Status |
